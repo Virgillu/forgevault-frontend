@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MetaMask Test</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>🔗 MetaMask Connection Test</h1>
+    <button id="connectBtn" style="padding: 10px 20px; font-size: 16px;">Connect MetaMask</button>
+    <pre id="output" style="margin-top: 20px; background: #f4f4f4; padding: 10px;"></pre>
+
+    <script>
+        const output = document.getElementById('output');
+        const connectBtn = document.getElementById('connectBtn');
+
+        connectBtn.addEventListener('click', async () => {
+            if (typeof window.ethereum !== 'undefined') {
+                output.innerText = '✅ MetaMask is installed. Requesting accounts...';
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    output.innerText = `✅ Connected! Account: ${accounts[0]}`;
+                } catch (error) {
+                    output.innerText = `❌ User rejected or error: ${error.message}`;
+                }
+            } else {
+                output.innerText = '❌ MetaMask not detected. Please install the MetaMask extension.';
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
