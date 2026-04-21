@@ -1,8 +1,1 @@
-cat > vercel.json << 'EOF'
-{
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "framework": "vite",
-  "installCommand": "npm install"
-}
-EOF
+{"buildCommand": "npm run build", "outputDirectory": "dist", "framework": "vite"}
