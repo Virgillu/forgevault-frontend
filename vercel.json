@@ -3,6 +3,8 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "routes": [
-    { "src": "/(.*)", "dest": "/" }
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/(.*\\.(js|css|svg|png|jpg|ico|webp|avif|json|woff2?))", "dest": "/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
