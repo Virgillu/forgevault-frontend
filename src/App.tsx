@@ -36,3 +36,4 @@ function App() {
 }
 
 export default App
+git add vercel.json package.json package-lock.json

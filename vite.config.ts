@@ -3,9 +3,8 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    headers: {
-      'Content-Security-Policy': '',  // Empty string removes the default CSP
-    },
+  base: './', // 使用相对路径，对 Vercel 友好
+  build: {
+    outDir: 'dist',
   },
 })
